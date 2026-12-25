@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Lamplit Works</title>
-<meta name="description" content="Lamplit Works designs parts, prints them, and develops the processes and software around them. A small engineering workshop in the UK.">
+<meta name="description" content="Lamplit Works is a small UK engineering workshop. We design and build parts, processes and software, then put them to use and keep improving them.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Lamplit Works">
-<meta property="og:description" content="We design parts, then work out how to make them well.">
+<meta property="og:description" content="Designed, built, implemented and refined.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lamplitworks.co.uk/">
 <meta property="og:image" content="https://lamplitworks.co.uk/hero.jpg">
@@ -58,8 +58,8 @@ img{display:block;width:100%;height:auto}
     <div><a href="#work">Work</a><a class="wide" href="#services">Services</a><a href="#contact">Contact</a></div>
   </nav>
   <div class="say">
-    <h1>We design parts, then work out how to make them well</h1>
-    <p>Lamplit Works is a small UK engineering workshop with a background in aerospace and CNC machining. We do CAD, 3D printing, process development and the software that ties them together.</p>
+    <h1>Designed, built, implemented and refined</h1>
+    <p>Lamplit Works is a small UK engineering workshop with a background in aerospace and CNC machining. For us, the key part comes after the build: getting it into use, then improving it until it runs well.</p>
     <a class="button" href="mailto:lamplitworks@gmail.com">Email the workshop</a>
   </div>
 </header>
@@ -74,15 +74,15 @@ img{display:block;width:100%;height:auto}
 .pair{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4.5vw,72px);margin-top:clamp(56px,8vw,120px);align-items:start}
 .pair article:last-child{margin-top:clamp(0px,12vw,190px)}
 .pair h3{margin-top:22px}
-.pair article:last-child img{aspect-ratio:4/5;object-fit:cover;object-position:68% 50%}
+.pair article:last-child img{aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
 .note{margin-top:clamp(40px,5vw,72px);font-size:.95rem;color:#555}
-@media(max-width:800px){.lead .cap,.pair{grid-template-columns:1fr}.pair article:last-child{margin-top:24px}.lead img{aspect-ratio:4/3;object-fit:cover}.lead{margin-inline:calc(var(--pad)*-1)}.lead .cap{padding-inline:var(--pad)}}
+@media(max-width:800px){.lead .cap,.pair{grid-template-columns:1fr}.pair article:last-child{margin-top:24px}.lead{margin-inline:calc(var(--pad)*-1)}.lead .cap{padding-inline:var(--pad)}}
 </style>
 <main>
 <section class="work" id="work">
   <h2>On the bench</h2>
   <article class="lead">
-    <img src="respooler.jpg" width="2000" height="1000" alt="Render of a filament respooler: a full spool of yellow filament feeding over a sprung arm onto a second spool">
+    <img src="respooler.jpg" width="2000" height="1000" alt="Render of a filament respooler: yellow filament runs from a full spool, through a sensor and over a sprung arm, onto a second spool driven by gears">
     <div class="cap">
       <h3>Filament respooler</h3>
       <div>
@@ -93,13 +93,13 @@ img{display:block;width:100%;height:auto}
   </article>
   <div class="pair">
     <article>
-      <img src="fingerboard.jpg" width="1400" height="1050" loading="lazy" alt="Render of a climbing fingerboard made from separate wooden blocks with finger slots, mounted on a dark backing rail">
+      <img src="fingerboard.jpg" width="1400" height="1050" loading="lazy" alt="Render of a climbing fingerboard: five hardwood grips and one yellow printed grip, each held by two bolts on a birch board">
       <h3>Modular fingerboard</h3>
       <p>A training board for climbers with grips that can be swapped as strength improves. A fully printed version comes first, then one with real hardwood where your fingers go.</p>
       <p class="state">In development</p>
     </article>
     <article>
-      <img src="cave.jpg" width="1400" height="1050" loading="lazy" alt="Render of a cutaway cave with a small caver on a rope, lit by a headlamp">
+      <img src="cave.jpg" width="1120" height="1400" loading="lazy" alt="Render of a cutaway cave at night: a caver hangs on a rope above a pool, with a lit hut on the surface">
       <h3>Bagshaw’s Hole</h3>
       <p>An Android game about one caver, one lamp and a very deep hole. Buy rope, mind your oxygen and see how far down it goes.</p>
       <p class="state">In testing</p>
@@ -162,7 +162,17 @@ copy.addEventListener('click', async () => {
 const hero = document.querySelector('.hero');
 const still = () => { const i = new Image(); i.src = 'hero.jpg'; i.alt = ''; i.className = 'still'; hero.prepend(i); };
 try {
-  const { T, gearset } = await import('./models.js');
+  const [T, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([import('./three.module.min.js'), import('./GLTFLoader.js'), import('./RoomEnvironment.js')]);
+  const gears = (await new GLTFLoader().loadAsync('gearset.glb')).scene, part = n => gears.getObjectByName(n);
+  // Sun 24 teeth, planets 18, ring 60. The carrier turns at 24/84 of the sun's speed.
+  const turn = t => {
+    const c = t * 24 / 84; part('sun').rotation.set(0, 0, t); part('carrier').rotation.set(0, 0, c);
+    for (let i = 0; i < 3; i++) {
+      const f = c + i * 2 * Math.PI / 3, p = part('planet' + i);
+      p.position.set(Math.cos(f) * 2.1, Math.sin(f) * 2.1, 0);
+      p.rotation.set(0, 0, f + Math.PI - Math.PI / 9 * (.5 - 24 * (f - t) / (2 * Math.PI)));
+    }
+  };
   const r = new T.WebGLRenderer({ antialias: true });
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
   r.domElement.setAttribute('aria-hidden', 'true');
@@ -170,8 +180,10 @@ try {
   scene.background = new T.Color('#ffc400');
   const floor = new T.Mesh(new T.PlaneGeometry(120, 120), new T.ShadowMaterial({ color: '#5a2c00', opacity: .62 }));
   floor.receiveShadow = true; scene.add(floor);
-  const gears = gearset(); scene.add(gears);
-  scene.add(new T.HemisphereLight('#ffffff', '#ffd75e', 1.35));
+  const env = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(r), .03).texture;
+  gears.traverse(o => { if (o.isMesh) { const m = o.material; o.castShadow = o.receiveShadow = true; m.envMap = env; m.envMapIntensity = m.metalness > .5 ? .36 : .1; } });
+  scene.add(gears);
+  scene.add(new T.HemisphereLight('#ffffff', '#ffd75e', 1.05));
   const lamp = new T.SpotLight('#fff4dd', 380, 0, .8, .5);
   lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 5; lamp.shadow.bias = -.0005; lamp.shadow.normalBias = .02;
   scene.add(lamp, lamp.target);
@@ -183,12 +195,12 @@ try {
     cam.aspect = w / h; cam.position.set(0, -11, phone ? 21 : 17); cam.lookAt(0, 0, 0);
     // Shift the picture so the gears sit clear of the text.
     const d = phone ? Math.min(w * 1.02, (h - 525) * 1.15) : Math.min(w * .46, h * .9); // gear diameter in pixels
-    cam.zoom = d * (phone ? 10.95 : 9.35) / (7.1 * h);
+    cam.zoom = d * (phone ? 10.95 : 9.35) / (7.24 * h);
     if (phone) cam.setViewOffset(w, h, 0, -(h / 2 - d * .45), w, h);
     else cam.setViewOffset(w, h, -(w * .485 - d / 2), -h * .02, w, h);
     cam.updateProjectionMatrix(); draw();
   };
-  const draw = () => { lamp.position.set(at.x, at.y, 7.5); gears.userData.turn(t); r.render(scene, cam); };
+  const draw = () => { lamp.position.set(at.x, at.y, 7.5); turn(t); r.render(scene, cam); };
   const tick = now => {
     if (!seen) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
