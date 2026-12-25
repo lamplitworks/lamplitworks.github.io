@@ -1,10 +1,214 @@
-<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
 <title>Lamplit Works</title>
-<style>body{margin:0;background:#fbf8f2;color:#1f1a14;font:17px/1.6 system-ui,sans-serif}main{max-width:40em;margin:0 auto;padding:24px 20px 48px}h1{line-height:1.2}</style></head>
-<body><main>
-<h1>Lamplit Works</h1>
-<p>Makers of Bagshaw's Hole, a cave game for Android.</p>
-<p><a href="privacy">Privacy policy</a></p>
-<p>Contact: <a href="mailto:lamplitworks@gmail.com">lamplitworks@gmail.com</a></p>
-</main></body></html>
+<meta name="description" content="Lamplit Works designs parts, prints them, and develops the processes and software around them. A small engineering workshop in the UK.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Lamplit Works">
+<meta property="og:description" content="We design parts, then work out how to make them well.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lamplitworks.co.uk/">
+<meta property="og:image" content="https://lamplitworks.co.uk/hero.jpg">
+<meta name="theme-color" content="#ffc400">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--lamp:#ffc400;--ink:#000;--paper:#fff;--stone:#d9dad6;--pad:clamp(20px,4.5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-weight:600;font-stretch:118%;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,4rem)}
+h3{font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.12}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--lamp);min-height:max(620px,100svh);display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y}
+.hero canvas,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero nav,.hero .say{position:relative;z-index:1;padding-inline:var(--pad);pointer-events:none}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px}
+.hero a{pointer-events:auto}
+.hero nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.hero nav a:hover{text-decoration:underline}
+.hero nav .mark{font-weight:700;font-stretch:118%;font-size:1.1rem;letter-spacing:-.01em}
+.hero nav div{display:flex;gap:clamp(16px,2.6vw,36px)}
+.say{margin-block:auto;padding-block:24px 9vh}
+.say h1{font-size:clamp(2.6rem,5.5vw,6rem);max-width:min(9.5em,54vw)}
+.say p{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.45;max-width:27em;margin-top:1.4em}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;margin-top:32px}
+.button:hover{background:#fff;color:#000}
+@media(max-width:800px){
+.say{margin-block:0;padding-block:20px 0}.say h1{max-width:none;font-size:clamp(2.35rem,10.6vw,4.4rem)}
+.hero{min-height:max(800px,100svh)}.button{margin-top:24px}}
+@media(max-width:420px){.hero nav .wide{display:none}}
+</style>
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Lamplit Works</a>
+    <div><a href="#work">Work</a><a class="wide" href="#services">Services</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="say">
+    <h1>We design parts, then work out how to make them well</h1>
+    <p>Lamplit Works is a small UK engineering workshop with a background in aerospace and CNC machining. We do CAD, 3D printing, process development and the software that ties them together.</p>
+    <a class="button" href="mailto:lamplitworks@gmail.com">Email the workshop</a>
+  </div>
+</header>
+
+<style>
+.work{padding:clamp(72px,10vw,150px) var(--pad)}
+.work>h2{margin-bottom:clamp(32px,5vw,72px)}
+.work article p{max-width:34em;margin-top:.7em}
+.work .state{font-weight:600}
+.lead .cap{display:grid;grid-template-columns:5fr 7fr;gap:8px 32px;margin-top:24px}
+.lead .cap p:first-child{margin-top:0}
+.pair{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4.5vw,72px);margin-top:clamp(56px,8vw,120px);align-items:start}
+.pair article:last-child{margin-top:clamp(0px,12vw,190px)}
+.pair h3{margin-top:22px}
+.pair article:last-child img{aspect-ratio:4/5;object-fit:cover;object-position:68% 50%}
+.note{margin-top:clamp(40px,5vw,72px);font-size:.95rem;color:#555}
+@media(max-width:800px){.lead .cap,.pair{grid-template-columns:1fr}.pair article:last-child{margin-top:24px}.lead img{aspect-ratio:4/3;object-fit:cover}.lead{margin-inline:calc(var(--pad)*-1)}.lead .cap{padding-inline:var(--pad)}}
+</style>
+<main>
+<section class="work" id="work">
+  <h2>On the bench</h2>
+  <article class="lead">
+    <img src="respooler.jpg" width="2000" height="1000" alt="Render of a filament respooler: a full spool of yellow filament feeding over a sprung arm onto a second spool">
+    <div class="cap">
+      <h3>Filament respooler</h3>
+      <div>
+        <p>A motorised machine that winds 3D printing filament from one spool to another. A sprung arm keeps the tension even, a geared traverse lays the filament in neat rows, and a sensor stops the motor when the tail runs out.</p>
+        <p class="state">Partly built</p>
+      </div>
+    </div>
+  </article>
+  <div class="pair">
+    <article>
+      <img src="fingerboard.jpg" width="1400" height="1050" loading="lazy" alt="Render of a climbing fingerboard made from separate wooden blocks with finger slots, mounted on a dark backing rail">
+      <h3>Modular fingerboard</h3>
+      <p>A training board for climbers with grips that can be swapped as strength improves. A fully printed version comes first, then one with real hardwood where your fingers go.</p>
+      <p class="state">In development</p>
+    </article>
+    <article>
+      <img src="cave.jpg" width="1400" height="1050" loading="lazy" alt="Render of a cutaway cave with a small caver on a rope, lit by a headlamp">
+      <h3>Bagshaw’s Hole</h3>
+      <p>An Android game about one caver, one lamp and a very deep hole. Buy rope, mind your oxygen and see how far down it goes.</p>
+      <p class="state">In testing</p>
+    </article>
+  </div>
+  <p class="note">These pictures are computer renders. Workshop photos will replace them.</p>
+</section>
+
+
+<style>
+.services{background:var(--stone);padding:clamp(72px,10vw,150px) var(--pad)}
+.services>h2{max-width:13em}
+.services dl{margin:clamp(40px,6vw,88px) 0 0}
+.services dl div{display:grid;grid-template-columns:5fr 7fr;gap:10px 32px;padding-block:clamp(24px,3vw,40px);border-top:2px solid #000}
+.services dt{font-weight:600;font-stretch:118%;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.12;letter-spacing:-.02em}
+.services dd{margin:0;max-width:38em}
+@media(max-width:800px){.services dl div{grid-template-columns:1fr}}
+</style>
+<section class="services" id="services">
+  <h2>What we can help with</h2>
+  <dl>
+    <div><dt>Custom engineering and CAD</dt><dd>Brackets, jigs, fixtures, mechanisms and enclosures. Start with a drawing, a broken part or a rough description, and get back a model that can be made.</dd></div>
+    <div><dt>3D printing</dt><dd>One-off prototypes and short runs, printed in our own workshop. Tell us what the part has to do and we’ll suggest a material and a way to make it.</dd></div>
+    <div><dt>Process development</dt><dd>Getting a process to give the same result every time: trials, settings, robot programs and written procedures that someone else can follow.</dd></div>
+    <div><dt>Software and automation</dt><dd>Small tools for real jobs, such as stock tracking, data logging and phone apps. We build with AI tools, so a working first version comes together quickly and can be changed once you’ve tried it.</dd></div>
+  </dl>
+</section>
+</main>
+
+<style>
+.contact{background:var(--lamp);padding:clamp(72px,10vw,150px) var(--pad) 28px}
+.contact .mail{display:inline-block;margin-top:.5em;font-weight:600;font-stretch:112%;font-size:clamp(1.25rem,5.4vw,4.6rem);letter-spacing:-.03em;line-height:1.15;text-decoration-thickness:.05em}
+.contact .row{display:flex;flex-wrap:wrap;gap:24px clamp(32px,6vw,96px);align-items:flex-start;margin-top:36px}
+.contact .row p{max-width:34em}
+.contact button{font:600 1rem Archivo,Arial,sans-serif;min-height:52px;padding:0 26px;border:2px solid #000;border-radius:0;background:none;color:#000;cursor:pointer;min-width:12.5em}
+.contact button:hover{background:#000;color:#fff}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(72px,10vw,150px);font-size:.95rem}
+</style>
+<section class="contact" id="contact">
+  <h2>Tell us what you’re making</h2>
+  <a class="mail" href="mailto:lamplitworks@gmail.com">lamplitworks@gmail.com</a>
+  <div class="row">
+    <button type="button" id="copy" aria-live="polite">Copy email address</button>
+    <p>It helps to say what the part or tool has to do, roughly how big it is, how many you need and when you need it. Photos and sketches are welcome.</p>
+  </div>
+  <footer>
+    <span>© 2026 Lamplit Works</span>
+    <a href="privacy">Bagshaw’s Hole privacy policy</a>
+    <span>An AI assistant helps with our email. A person checks every reply.</span>
+  </footer>
+</section>
+
+<script type="module">
+const copy = document.getElementById('copy');
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('lamplitworks@gmail.com'); copy.textContent = 'Address copied'; }
+  catch { copy.textContent = 'Select the address to copy'; }
+  setTimeout(() => copy.textContent = 'Copy email address', 2500);
+});
+
+const hero = document.querySelector('.hero');
+const still = () => { const i = new Image(); i.src = 'hero.jpg'; i.alt = ''; i.className = 'still'; hero.prepend(i); };
+try {
+  const { T, gearset } = await import('./models.js');
+  const r = new T.WebGLRenderer({ antialias: true });
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+  r.domElement.setAttribute('aria-hidden', 'true');
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 120);
+  scene.background = new T.Color('#ffc400');
+  const floor = new T.Mesh(new T.PlaneGeometry(120, 120), new T.ShadowMaterial({ color: '#5a2c00', opacity: .62 }));
+  floor.receiveShadow = true; scene.add(floor);
+  const gears = gearset(); scene.add(gears);
+  scene.add(new T.HemisphereLight('#ffffff', '#ffd75e', 1.35));
+  const lamp = new T.SpotLight('#fff4dd', 380, 0, .8, .5);
+  lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 5; lamp.shadow.bias = -.0005; lamp.shadow.normalBias = .02;
+  scene.add(lamp, lamp.target);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let at = { x: -6, y: 6 }, to = { x: -6, y: 6 }, t = .35, last = 0, seen = true;
+  const size = () => {
+    const w = hero.clientWidth, h = hero.clientHeight, phone = w <= 800;
+    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, h, false);
+    cam.aspect = w / h; cam.position.set(0, -11, phone ? 21 : 17); cam.lookAt(0, 0, 0);
+    // Shift the picture so the gears sit clear of the text.
+    const d = phone ? Math.min(w * 1.02, (h - 525) * 1.15) : Math.min(w * .46, h * .9); // gear diameter in pixels
+    cam.zoom = d * (phone ? 10.95 : 9.35) / (7.1 * h);
+    if (phone) cam.setViewOffset(w, h, 0, -(h / 2 - d * .45), w, h);
+    else cam.setViewOffset(w, h, -(w * .485 - d / 2), -h * .02, w, h);
+    cam.updateProjectionMatrix(); draw();
+  };
+  const draw = () => { lamp.position.set(at.x, at.y, 7.5); gears.userData.turn(t); r.render(scene, cam); };
+  const tick = now => {
+    if (!seen) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    t += dt * .35; at.x += (to.x - at.x) * dt * 4; at.y += (to.y - at.y) * dt * 4;
+    draw(); requestAnimationFrame(tick);
+  };
+  hero.addEventListener('pointermove', e => {
+    const b = hero.getBoundingClientRect();
+    to = { x: ((e.clientX - b.left) / b.width - .5) * 20, y: (.5 - (e.clientY - b.top) / b.height) * 16 };
+    if (calm) { at = { ...to }; draw(); }
+  });
+  hero.prepend(r.domElement);
+  size(); new ResizeObserver(size).observe(hero);
+  window.heroReady = true;
+  if (!calm) {
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { last = performance.now(); requestAnimationFrame(tick); } }).observe(hero);
+    last = performance.now(); requestAnimationFrame(tick);
+  }
+} catch { hero.querySelector('canvas')?.remove(); still(); }
+</script>
+</body>
+</html>
