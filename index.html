@@ -162,8 +162,9 @@ copy.addEventListener('click', async () => {
 const hero = document.querySelector('.hero');
 const still = () => { const i = new Image(); i.src = 'hero.jpg'; i.alt = ''; i.className = 'still'; hero.prepend(i); };
 try {
-  const [T, { GLTFLoader }, { RoomEnvironment }] = await Promise.all([import('./three.module.min.js'), import('./GLTFLoader.js'), import('./RoomEnvironment.js')]);
-  const gears = (await new GLTFLoader().loadAsync('gearset.glb')).scene, part = n => gears.getObjectByName(n);
+  const [T, { GLTFLoader }, { RoomEnvironment }, model] = await Promise.all(['three.module.min', 'GLTFLoader', 'RoomEnvironment', 'gearset'].map(n => import(`./${n}.js`)));
+  const glb = Uint8Array.from(atob(model.default), c => c.charCodeAt(0)).buffer;
+  const gears = (await new GLTFLoader().parseAsync(glb, '')).scene, part = n => gears.getObjectByName(n);
   // Sun 24 teeth, planets 18, ring 60. The carrier turns at 24/84 of the sun's speed.
   const turn = t => {
     const c = t * 24 / 84; part('sun').rotation.set(0, 0, t); part('carrier').rotation.set(0, 0, c);
