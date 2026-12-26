@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Projects by Lamplit Works</title>
+<meta name="description" content="Tools, explainers and experiments made by Lamplit Works, a small, experimental UK workshop.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Projects by Lamplit Works">
+<meta property="og:image" content="https://lamplitworks.co.uk/hero.jpg">
+<meta name="theme-color" content="#d9dad6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.head{background:var(--stone)}
+.head h1{padding:clamp(32px,6vw,96px) var(--pad) 0;max-width:11em}
+.filter{display:flex;flex-wrap:wrap;gap:4px clamp(16px,3vw,44px);padding:clamp(32px,5vw,72px) var(--pad) 0}
+.filter button{background:none;border:0;border-bottom:6px solid transparent;padding:10px 0 12px;min-height:48px;font-size:clamp(1.05rem,1.5vw,1.3rem)}
+.filter button:hover{border-color:#8a8b87}
+.filter [aria-pressed=true]{border-color:#000}
+.list{list-style:none}
+.list a,.list .row{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(24px,5vw,80px);align-items:center;padding:clamp(32px,4.5vw,64px) var(--pad);border-bottom:2px solid #000;text-decoration:none}
+.list a:hover h2,.list a:focus-visible h2{text-decoration:underline;text-decoration-thickness:.06em}
+.list h2{font-size:clamp(2rem,4.8vw,4.4rem)}
+.list p{max-width:32em;margin-top:1em}
+.list .meta{font-weight:600}
+.list svg{width:100%;background:var(--lamp)}
+.list li:nth-child(3n+2) svg{background:var(--stone)}
+.none{padding:clamp(48px,8vw,120px) var(--pad);font-size:1.2rem}
+.about{padding:clamp(48px,7vw,104px) var(--pad);max-width:calc(40em + var(--pad)*2)}
+.about p{margin-top:1em}
+@media(max-width:420px){.filter button{font-size:1rem}}
+@media(max-width:800px){.list a,.list .row{grid-template-columns:1fr}.list svg{order:-1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes swing{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.sec{animation:spin 60s linear infinite}.bob{animation:swing 1s ease-in-out infinite alternate}
+</style>
+</head>
+<body>
+<header class="head">
+  <nav class="top" aria-label="Main">
+    <a class="mark" href="./">Lamplit Works</a>
+    <div><a href="projects" aria-current="page">Projects</a><a class="wide" href="./#work">On the bench</a><a href="./#contact">Contact</a></div>
+  </nav>
+  <h1>Tools, explainers and experiments</h1>
+  <div class="filter" role="group" aria-label="Show">
+    <button type="button" data-show="all" aria-pressed="true">All</button>
+    <button type="button" data-show="tools" aria-pressed="false">Tools</button>
+    <button type="button" data-show="explainers" aria-pressed="false">Explainers</button>
+    <button type="button" data-show="experiments" aria-pressed="false">Experiments</button>
+  </div>
+</header>
+<main>
+<!-- Add new projects at the top. data-kind is tools, explainers or experiments. -->
+<ul class="list">
+  <li data-kind="experiments"><div class="row">
+    <div><p class="meta" style="margin:0 0 .8em">Experiment, being made now</p><h2>Clock race</h2><p>A year of Britain’s real mains frequency against a year of real weather. Which would have kept better time, a plug-in clock or a pendulum?</p></div>
+    <svg viewBox="0 0 640 440" role="img" aria-label="Drawing of a plug-in wall clock and a pendulum clock, side by side" fill="none" stroke="#000" stroke-linecap="round">
+<path d="M180 290v40q0 26 26 26h22v44" stroke-width="7"/><path d="M212 400h32M218 400v18M238 400v18" stroke-width="7"/><circle cx="180" cy="185" r="105" fill="#fff" stroke-width="7"/><path d="M180.0 94.7L180.0 85.2" stroke-width="6"/><path d="M225.1 106.8L229.9 98.6" stroke-width="3"/><path d="M258.2 139.8L266.4 135.1" stroke-width="3"/><path d="M270.3 185.0L279.8 185.0" stroke-width="6"/><path d="M258.2 230.1L266.4 234.9" stroke-width="3"/><path d="M225.1 263.2L229.9 271.4" stroke-width="3"/><path d="M180.0 275.3L180.0 284.8" stroke-width="6"/><path d="M134.9 263.2L130.1 271.4" stroke-width="3"/><path d="M101.8 230.2L93.6 234.9" stroke-width="3"/><path d="M89.7 185.0L80.2 185.0" stroke-width="6"/><path d="M101.8 139.8L93.6 135.1" stroke-width="3"/><path d="M134.8 106.8L130.1 98.6" stroke-width="3"/><path d="M180 185L137.0 154.9" stroke="#000" stroke-width="9"/><path d="M180 185L237.7 133.0" stroke="#000" stroke-width="6"/><g class="sec" style="transform-origin:180px 185px"><path d="M180 185L180.0 101.0" stroke="#000" stroke-width="3"/></g><circle cx="180" cy="185" r="7" fill="#000" stroke="none"/>
+<g class="bob" style="transform-origin:460px 185px"><path d="M460 185v190" stroke-width="6"/><circle cx="460" cy="378" r="27" fill="#fff" stroke-width="7"/></g><circle cx="460" cy="185" r="105" fill="#fff" stroke-width="7"/><path d="M460.0 94.7L460.0 85.2" stroke-width="6"/><path d="M505.1 106.8L509.9 98.6" stroke-width="3"/><path d="M538.2 139.8L546.4 135.1" stroke-width="3"/><path d="M550.3 185.0L559.8 185.0" stroke-width="6"/><path d="M538.2 230.1L546.4 234.9" stroke-width="3"/><path d="M505.1 263.2L509.9 271.4" stroke-width="3"/><path d="M460.0 275.3L460.0 284.8" stroke-width="6"/><path d="M414.9 263.2L410.1 271.4" stroke-width="3"/><path d="M381.8 230.2L373.6 234.9" stroke-width="3"/><path d="M369.7 185.0L360.2 185.0" stroke-width="6"/><path d="M381.8 139.8L373.6 135.1" stroke-width="3"/><path d="M414.8 106.8L410.1 98.6" stroke-width="3"/><path d="M460 185L417.0 154.9" stroke="#000" stroke-width="9"/><path d="M460 185L517.7 133.0" stroke="#000" stroke-width="6"/><g class="sec" style="transform-origin:460px 185px"><path d="M460 185L403.8 122.6" stroke="#000" stroke-width="3"/></g><circle cx="460" cy="185" r="7" fill="#000" stroke="none"/></svg>
+  </div></li>
+</ul>
+<p class="none" aria-live="polite" hidden></p>
+<section class="about">
+  <h2>How these are made</h2>
+  <p>Each project starts with a search for something nobody seems to have done, or a new way of looking at something old. Every page lists its sources, its limits and the closest thing we found to it.</p>
+  <p>The research, writing and code are done by Claude, an AI model. A person looks at each project before it’s published.</p>
+</section>
+</main>
+<footer><span>© 2026 Lamplit Works</span><a href="mailto:lamplitworks@gmail.com">lamplitworks@gmail.com</a></footer>
+<script>
+const buttons = [...document.querySelectorAll('.filter button')], items = [...document.querySelectorAll('.list li')], none = document.querySelector('.none');
+const show = kind => {
+  if (!buttons.some(b => b.dataset.show === kind)) kind = 'all';
+  let n = 0;
+  items.forEach(i => { i.hidden = kind !== 'all' && i.dataset.kind !== kind; n += !i.hidden; });
+  buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.show === kind));
+  none.hidden = n > 0;
+  none.textContent = n ? '' : kind === 'all' ? 'The first project is being made now.' : `No ${kind} yet. The first ones are being made now.`;
+};
+buttons.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', b.dataset.show === 'all' ? location.pathname + location.search : '#' + b.dataset.show); show(b.dataset.show); }));
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1) || 'all');
+</script>
+</body>
+</html>

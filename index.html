@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lamplit Works</title>
-<meta name="description" content="Lamplit Works is a small UK engineering workshop. We design and build parts, processes and software, then put them to use and keep improving them.">
+<meta name="description" content="Lamplit Works is a small, experimental UK workshop. We make tools, explainers and experiments in engineering and science.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Lamplit Works">
 <meta property="og:description" content="Designed, built, implemented and refined.">
@@ -55,12 +55,12 @@ img{display:block;width:100%;height:auto}
 <header class="hero" id="top">
   <nav aria-label="Main">
     <a class="mark" href="#top">Lamplit Works</a>
-    <div><a href="#work">Work</a><a class="wide" href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><a href="projects">Projects</a><a class="wide" href="#work">On the bench</a><a href="#contact">Contact</a></div>
   </nav>
   <div class="say">
     <h1>Designed, built, implemented and refined</h1>
-    <p>Lamplit Works is a small UK engineering workshop with a background in aerospace and CNC machining. For us, the key part comes after the build: getting it into use, then improving it until it runs well.</p>
-    <a class="button" href="mailto:lamplitworks@gmail.com">Email the workshop</a>
+    <p>Lamplit Works is a small, experimental UK workshop with a background in aerospace and CNC machining. For us, the key part comes after the build: getting it into use, then improving it until it runs well.</p>
+    <a class="button" href="projects">See the projects</a>
   </div>
 </header>
 
@@ -79,6 +79,26 @@ img{display:block;width:100%;height:auto}
 @media(max-width:800px){.lead .cap,.pair{grid-template-columns:1fr}.pair article:last-child{margin-top:24px}.lead{margin-inline:calc(var(--pad)*-1)}.lead .cap{padding-inline:var(--pad)}}
 </style>
 <main>
+<style>
+.kinds{background:var(--stone);padding:clamp(72px,10vw,150px) var(--pad)}
+.kinds>p{max-width:34em;margin-top:1.4em}
+.kinds ul{list-style:none;margin-top:clamp(40px,6vw,88px);border-bottom:2px solid #000}
+.kinds li a{display:grid;grid-template-columns:5fr 7fr;gap:10px 32px;padding-block:clamp(24px,3vw,40px);border-top:2px solid #000;text-decoration:none}
+.kinds li a:hover strong,.kinds li a:focus-visible strong{text-decoration:underline;text-decoration-thickness:.07em}
+.kinds strong{font-weight:600;font-stretch:118%;font-size:clamp(1.9rem,4vw,3.6rem);line-height:1.04;letter-spacing:-.022em}
+.kinds span{max-width:34em;align-self:center}
+@media(max-width:800px){.kinds li a{grid-template-columns:1fr}}
+</style>
+<section class="kinds" id="projects">
+  <h2>Projects</h2>
+  <p>Small, specific ideas, made and published one at a time. We look for something new, or a new way of looking at something old, and say where all the data came from.</p>
+  <ul>
+    <li><a href="projects#tools"><strong>Tools</strong><span>Small things that do a job, such as calculators, generators and add-ons for software we use.</span></a></li>
+    <li><a href="projects#explainers"><strong>Explainers</strong><span>How something works, with parts you can move, listen to or take apart.</span></a></li>
+    <li><a href="projects#experiments"><strong>Experiments</strong><span>Data from different places, put together to see what turns up.</span></a></li>
+  </ul>
+</section>
+
 <section class="work" id="work">
   <h2>On the bench</h2>
   <article class="lead">
@@ -108,25 +128,6 @@ img{display:block;width:100%;height:auto}
   <p class="note">These pictures are computer renders. Workshop photos will replace them.</p>
 </section>
 
-
-<style>
-.services{background:var(--stone);padding:clamp(72px,10vw,150px) var(--pad)}
-.services>h2{max-width:13em}
-.services dl{margin:clamp(40px,6vw,88px) 0 0}
-.services dl div{display:grid;grid-template-columns:5fr 7fr;gap:10px 32px;padding-block:clamp(24px,3vw,40px);border-top:2px solid #000}
-.services dt{font-weight:600;font-stretch:118%;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.12;letter-spacing:-.02em}
-.services dd{margin:0;max-width:38em}
-@media(max-width:800px){.services dl div{grid-template-columns:1fr}}
-</style>
-<section class="services" id="services">
-  <h2>What we can help with</h2>
-  <dl>
-    <div><dt>Custom engineering and CAD</dt><dd>Brackets, jigs, fixtures, mechanisms and enclosures. Start with a drawing, a broken part or a rough description, and get back a model that can be made.</dd></div>
-    <div><dt>3D printing</dt><dd>One-off prototypes and short runs, printed in our own workshop. Tell us what the part has to do and we’ll suggest a material and a way to make it.</dd></div>
-    <div><dt>Process development</dt><dd>Getting a process to give the same result every time: trials, settings, robot programs and written procedures that someone else can follow.</dd></div>
-    <div><dt>Software and automation</dt><dd>Small tools for real jobs, such as stock tracking, data logging and phone apps. We build with AI tools, so a working first version comes together quickly and can be changed once you’ve tried it.</dd></div>
-  </dl>
-</section>
 </main>
 
 <style>
@@ -139,11 +140,11 @@ img{display:block;width:100%;height:auto}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(72px,10vw,150px);font-size:.95rem}
 </style>
 <section class="contact" id="contact">
-  <h2>Tell us what you’re making</h2>
+  <h2>Say hello</h2>
   <a class="mail" href="mailto:lamplitworks@gmail.com">lamplitworks@gmail.com</a>
   <div class="row">
     <button type="button" id="copy" aria-live="polite">Copy email address</button>
-    <p>It helps to say what the part or tool has to do, roughly how big it is, how many you need and when you need it. Photos and sketches are welcome.</p>
+    <p>Questions, ideas, corrections and better data are all welcome. If something here is wrong, please say so.</p>
   </div>
   <footer>
     <span>© 2026 Lamplit Works</span>
