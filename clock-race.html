@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Clock race, by Lamplit Works</title>
+<meta name="description" content="Which keeps better time, a plug-in clock or a pendulum?">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d9dad6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+.race{background:var(--lamp);padding:clamp(20px,3vw,44px)}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,64px);max-width:900px;margin:0 auto;text-align:center}
+.dials svg{width:100%;max-height:46vh}
+.dials h2{font-size:clamp(1.05rem,2.2vw,1.7rem)}
+.big{font-weight:600;font-size:clamp(1.15rem,2.6vw,2rem);font-variant-numeric:tabular-nums;margin-top:.3em}
+.sub{font-size:.95rem;min-height:3.1em}
+.run{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:20px auto 0;max-width:900px}
+.run input{flex:1 1 220px}
+.btn{background:#000;color:#fff;border:0;min-height:48px;min-width:96px;padding:10px 22px}
+.btn.light{background:#fff;color:#000;border:2px solid #000}
+.btn:focus-visible{outline-color:#000}
+input[type=range]{accent-color:#000;width:100%;height:44px;margin:0;cursor:pointer}
+.date{font-weight:600;flex:1 1 100%}
+.chart{padding:clamp(28px,4vw,56px) var(--pad);border-top:2px solid #000}
+.chart .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:12px}
+.chart svg{width:100%;height:auto;font:15px Archivo,Arial,sans-serif;touch-action:pan-y}
+.key{display:flex;flex-wrap:wrap;gap:6px 28px;list-style:none;font-size:.95rem;margin-bottom:10px}
+.key svg{display:inline-block;width:36px;height:14px;vertical-align:-1px;margin-right:8px}
+.read{min-height:3.2em;margin-top:8px;font-size:.95rem}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,5vw,80px);background:var(--stone);padding:clamp(28px,4vw,56px) var(--pad)}
+.sets label{font-weight:600;display:block}
+.sets output{display:block}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:.9rem}
+.verdict{grid-column:1/-1;border-top:2px solid #000;padding-top:20px}
+.verdict p{font-size:clamp(1.1rem,1.7vw,1.4rem);max-width:36em;line-height:1.42}
+.verdict button{margin-top:16px}
+details{margin-top:20px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;max-width:640px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #000;font-weight:400}th:first-child,td:first-child{text-align:left}thead th{font-weight:600}
+.err{padding:24px var(--pad);font-weight:600}
+@media(max-width:800px){.sets{grid-template-columns:1fr}}
+@media(max-width:560px){.dials h2{min-height:2.1em}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main" style="background:var(--stone)">
+  <a class="mark" href="./">Lamplit Works</a>
+  <div><a href="projects">Projects</a><a class="wide" href="./#work">On the bench</a><a href="./#contact">Contact</a></div>
+</nav>
+<main>
+<header class="intro">
+  <p class="kind"><a href="projects#experiments">Experiments</a></p>
+  <h1>Clock race</h1>
+  <p class="lede">Some plug-in clocks count the pulses in the mains, so they drift when the grid runs fast or slow. A pendulum clock drifts with the weather. We raced them through 2025.</p>
+</header>
+<p class="err" id="err" hidden>The race data didn’t load, so the clocks and graphs are switched off. Try reloading the page. The findings below still stand.</p>
+<noscript><p class="err">The race needs JavaScript. The findings below don’t.</p></noscript>
+<div id="live" hidden>
+<section class="stage" aria-label="The race">
+  <div class="race">
+    <div class="dials">
+      <div><h2>Mains clock</h2><svg viewBox="30 40 300 390" role="img" aria-label="Dial showing the mains clock’s error. The same number is written below." fill="none" stroke="#000" stroke-linecap="round"><path d="M180 290v40q0 26 26 26h22v44" stroke-width="7"/><path d="M212 400h32M218 400v18M238 400v18" stroke-width="7"/><circle cx="180" cy="185" r="105" fill="#fff" stroke-width="7"/><path d="M180.0 95.0L180.0 86.0" stroke-width="6"/><path d="M225.0 107.1L229.5 99.3" stroke-width="3"/><path d="M257.9 140.0L265.7 135.5" stroke-width="3"/><path d="M270.0 185.0L279.0 185.0" stroke-width="6"/><path d="M257.9 230.0L265.7 234.5" stroke-width="3"/><path d="M225.0 262.9L229.5 270.7" stroke-width="3"/><path d="M180.0 275.0L180.0 284.0" stroke-width="6"/><path d="M135.0 262.9L130.5 270.7" stroke-width="3"/><path d="M102.1 230.0L94.3 234.5" stroke-width="3"/><path d="M90.0 185.0L81.0 185.0" stroke-width="6"/><path d="M102.1 140.0L94.3 135.5" stroke-width="3"/><path d="M135.0 107.1L130.5 99.3" stroke-width="3"/><path id="m-range" fill="#ffc400" stroke="none"/><path d="M180 172V70" stroke-width="2" stroke-dasharray="3 6"/><g id="m-hand"><path d="M180 205V103" stroke-width="6"/></g><circle cx="180" cy="185" r="8" fill="#000" stroke="none"/></svg><p class="big" id="m-big"></p><p class="sub" id="m-sub"></p></div>
+      <div><h2>Pendulum, simulated</h2><svg viewBox="30 40 300 390" role="img" aria-label="Dial showing the simulated pendulum clock’s error. The same number is written below." fill="none" stroke="#000" stroke-linecap="round"><path d="M180 185v190" stroke-width="6"/><circle cx="180" cy="378" r="27" fill="#fff" stroke-width="7"/><circle cx="180" cy="185" r="105" fill="#fff" stroke-width="7"/><path d="M180.0 95.0L180.0 86.0" stroke-width="6"/><path d="M225.0 107.1L229.5 99.3" stroke-width="3"/><path d="M257.9 140.0L265.7 135.5" stroke-width="3"/><path d="M270.0 185.0L279.0 185.0" stroke-width="6"/><path d="M257.9 230.0L265.7 234.5" stroke-width="3"/><path d="M225.0 262.9L229.5 270.7" stroke-width="3"/><path d="M180.0 275.0L180.0 284.0" stroke-width="6"/><path d="M135.0 262.9L130.5 270.7" stroke-width="3"/><path d="M102.1 230.0L94.3 234.5" stroke-width="3"/><path d="M90.0 185.0L81.0 185.0" stroke-width="6"/><path d="M102.1 140.0L94.3 135.5" stroke-width="3"/><path d="M135.0 107.1L130.5 99.3" stroke-width="3"/><path id="p-range" fill="#ffc400" stroke="none"/><path d="M180 172V70" stroke-width="2" stroke-dasharray="3 6"/><g id="p-hand"><path d="M180 205V103" stroke-width="6"/></g><circle cx="180" cy="185" r="8" fill="#000" stroke="none"/></svg><p class="big" id="p-big"></p><p class="sub" id="p-sub"></p></div>
+    </div>
+    <div class="run">
+      <p class="date" id="date"></p>
+      <button class="btn" type="button" id="play">Play</button>
+      <input type="range" id="day" min="0" max="365" step="1" value="0" aria-label="Date in 2025">
+    </div>
+  </div>
+  <p class="cap" style="max-width:38em;margin-top:16px;font-size:.95rem;color:#444">The hand shows only the error, not the time of day. The dashed line at the top is true time, and one full turn is 60 seconds. Clockwise is fast. The yellow wedge shows how much the pendulum’s result depends on which of Trinity’s pressure figures is used.</p>
+</section>
+<section class="chart" aria-labelledby="g1">
+  <div class="bar"><h2 id="g1">How far out each clock was</h2><button class="btn light" type="button" id="zoom" aria-pressed="false">Zoom in on the pendulum</button></div>
+  <ul class="key"><li><svg viewBox="0 0 36 14" aria-hidden="true"><path d="M0 7h36" stroke="#000" stroke-width="2.5"/></svg>Mains clock, from real grid data</li><li><svg viewBox="0 0 36 14" aria-hidden="true"><path d="M0 7h36" stroke="#ffc400" stroke-width="14"/><path d="M0 7h36" stroke="#000" stroke-width="2.5" stroke-dasharray="7 4"/></svg>Pendulum, simulated, with its range</li></ul>
+  <svg id="line" role="img" aria-label="Line graph of each clock’s error in seconds against the date in 2025. The monthly figures are in the table below."></svg>
+  <p class="read" id="read"></p>
+  <details><summary>Show the monthly figures as a table</summary><table><thead><tr><th scope="col">End of</th><th scope="col">Mains (seconds)</th><th scope="col">Pendulum (seconds)</th></tr></thead><tbody id="rows"></tbody></table><p style="font-size:.95rem;margin-top:8px">A minus sign means slow. The table follows the two settings below.</p></details>
+</section>
+<section class="sets" aria-label="Change the race">
+  <div><label for="set">How well was the pendulum set?</label><output id="set-out" for="set"></output><input type="range" id="set" min="-5" max="5" step="0.05" value="0"><div class="ends"><span>5 seconds a day slow</span><span>5 seconds a day fast</span></div></div>
+  <div><label for="met">What if the grid meter reads slightly wrong?</label><output id="met-out" for="met"></output><input type="range" id="met" min="-0.001" max="0.001" step="0.0001" value="0"><div class="ends"><span>0.001 Hz too low</span><span>0.001 Hz too high</span></div></div>
+  <div class="verdict"><p id="verdict" aria-live="polite"></p><button class="btn light" type="button" id="reset">Reset both</button></div>
+</section>
+<section class="chart" style="border-top:0" aria-labelledby="g2">
+  <div class="bar"><h2 id="g2">How much the mains clock moved each day</h2></div>
+  <ul class="key"><li><svg viewBox="0 0 36 14" aria-hidden="true"><path d="M1 1h34v12h-34z" fill="#ffc400" stroke="#000" stroke-width="2"/></svg>10 seconds or less</li><li><svg viewBox="0 0 36 14" aria-hidden="true"><path d="M0 0h36v14h-36z"/></svg>More than 10 seconds</li></ul>
+  <svg id="bars" role="img" aria-label="Bar chart of the number of days in 2025 by how many seconds the mains clock gained or lost that day."></svg>
+  <p class="read" id="bars-read"></p>
+</section>
+</div>
+<section class="words"><h2>What we found</h2><div>
+<p><strong>The mains clock was pushed about by the grid far more than air pressure would push a pendulum.</strong> On a typical day in 2025 the mains clock gained or lost 9.8 seconds. The simulated pendulum moved by 0.02 to 0.07 seconds.</p>
+<p>The mains clock’s biggest move in one day was a loss of 62.6 seconds, on the 25th of May. It moved by more than 10 seconds on 179 of the 365 days.</p>
+<p><strong>The yearly total is much less certain.</strong> Adding up the grid data leaves the mains clock 262 seconds slow at the end of the year. But a meter reading just 0.0004 Hz too low would explain nearly all of that, and the data is only given to 0.001 Hz. The daily figures barely change if the meter is out by that much.</p>
+<p>The pendulum isn’t a sure winner either. It has to be set well first. Using the grid data as given, a pendulum set about three-quarters of a second a day wrong does no better over the year than the mains clock. If the grid meter does read 0.0004 Hz too low, it would have to be set within about a twelfth of a second a day.</p></div></section>
+<section class="words"><h2>How it works</h2><div>
+<p><strong>The mains clock.</strong> A synchronous clock counts the cycles of the mains. Britain’s mains should run at 50 cycles a second (50 Hz). When it runs at 49.9, the clock loses time, and at 50.1 it gains. We added up the difference for every second of 2025, all 31,536,000 of them, using the grid operator’s published readings. Many modern plug-in clocks keep time with a quartz crystal instead, so this doesn’t apply to them.</p>
+<p><strong>The pendulum clock.</strong> This one is simulated. Thicker air makes a pendulum swing slightly slower, so the clock loses time when air pressure is high. We used hourly pressure for Cambridge, because Trinity College there has published measurements of its own pendulum clock.</p>
+<p>Trinity’s notes give different figures for how strongly pressure matters, so we used the spread: a loss of 2.7 to 10 thousandths of a second a day for each extra millibar. The dashed line uses 7.1, from its measured results. The 10 is for a pendulum with nothing fitted to cancel the effect of pressure.</p>
+<p>Both clocks start exactly right at the beginning of the 1st of January. Days run from midnight to midnight, Greenwich Mean Time.</p></div></section>
+<section class="words"><h2>What it can’t tell you</h2><div>
+<ul><li>The pendulum is a best case. It has no wear, no random wander and no temperature effect. Trinity’s pendulum is built to cancel temperature changes, but many aren’t.</li>
+<li>This isn’t a copy of Trinity’s clock. Trinity has fitted its clock with compensators that counteract air pressure, and our pendulum has none.</li>
+<li>The pendulum is set for the average pressure of the whole year, which nobody could have known in January. That setting also forces its error back to zero on the last day, so judge it on the rest of the year.</li>
+<li>The pressure comes from a weather model, not a barometer beside a clock.</li>
+<li>No real clock was tested. The mains result is what a perfect synchronous clock would have shown.</li>
+<li>The Antiquarian Horological Society wrote in 2016 that grid rules keep clock time within 10 seconds a day, either way. We haven’t checked the current rule or how it’s measured, so the 179 days don’t show that a rule was broken.</li></ul></div></section>
+<section class="words"><h2>Has it been done before?</h2><div>
+<p>We couldn’t find another page that races a year of real mains frequency against a pendulum driven by the same year’s weather. The closest things we found:</p>
+<ul><li><a href="https://ptdeboer.personalweb.utwente.nl/misc/mains.html">Accuracy and stability of the 50 Hz mains frequency</a>, by Pieter-Tjerk de Boer. It covers 69 days of the Dutch mains in 2005 and works out the clock error, with no pendulum or weather.</li>
+<li><a href="https://ahsoc.org/blog/time-from-the-mains">Time from the mains</a>, by James Nye for the Antiquarian Horological Society, about how Britain’s grid was steered to keep clocks right.</li>
+<li><a href="https://www.trin.cam.ac.uk/about/the-college-clock/">The Trinity College clock</a>, a real pendulum clock whose timekeeping is measured and studied.</li></ul></div></section>
+<section class="words"><h2>Sources and credits</h2><div>
+<ul><li><a href="https://www.neso.energy/data-portal/system-frequency-data">System frequency data</a>, National Energy System Operator, under the <a href="https://www.neso.energy/data-portal/neso-open-licence">NESO Open Licence</a>. Supported by National Energy SO Open Data. We turned it into hourly clock errors.</li>
+<li><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Its free service is for non-commercial use (NC). Hourly surface pressure, unchanged.</li>
+<li>Trinity College Cambridge clock notes: <a href="https://clock.trin.cam.ac.uk/theory/barocomptheory.pdf">pressure theory</a> and <a href="https://clock.trin.cam.ac.uk/theory/analysis.pdf">measured results</a>. Facts only, nothing copied.</li></ul>
+<p><a href="clock-race-data.json" download>Download the data behind this page</a> (JSON, 126 KB).</p>
+<p>Research, writing and code by Claude, an AI model. Published on the 2nd of January 2027. Data downloaded on the 28th of December 2026.</p></div></section>
+</main>
+<footer><span>© 2026 Lamplit Works</span><a href="projects">All projects</a></footer>
+<script>
+const $ = id => document.getElementById(id), HOURS = 8760, KS = [-2.7, -7.1, -10];
+const START = Date.UTC(2025, 0, 1), MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ends = MONTHS.map((_, m) => (Date.UTC(2025, m + 1, 1) - START) / 864e5);
+const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
+const dayName = d => { const t = new Date(START + d * 864e5); return `the ${nth(t.getUTCDate())} of ${MONTHS[t.getUTCMonth()]}`; };
+const when = d => d >= 365 ? 'End of the 31st of December 2025' : `Start of ${dayName(d)} 2025`;
+const num = (x, p) => (Math.abs(x) < .5 * 10 ** -p ? 0 : x).toFixed(p).replace('-', '−');
+const say = (x, p = 1) => { const a = Math.abs(x).toFixed(p); return x === 0 ? 'exactly right' : +a === 0 ? `within ${p === 1 ? '0.05' : '0.005'} seconds` : `${a} ${a === '1.0' ? 'second' : 'seconds'} ${x < 0 ? 'slow' : 'fast'}`; };
+const mean = e => e.reduce((s, x) => s + Math.abs(x), 0) / e.length;
+let raw, press, pbar, mains, pend, hour = 0, zoomed = false, timer = 0, scale;
+
+// Pendulum: rate in ms a day = K x (pressure - average pressure), plus how badly it was set.
+function work() {
+  const set = +$('set').value, met = +$('met').value;
+  mains = raw.map((e, h) => e - met / 50 * 3600 * h);
+  pend = KS.map(K => { let e = 0; const out = [0]; for (const p of press) out.push(e += (K * (p - pbar) / 1000 + set) / 24); return out; });
+}
+const span = h => { const v = pend.map(e => e[h]); return [Math.min(...v), Math.max(...v)]; };
+
+function hands() {
+  const h = Math.round(hour), m = mains[h], p = pend[1][h], [lo, hi] = span(h);
+  $('m-hand').setAttribute('transform', `rotate(${m * 6} 180 185)`);
+  $('p-hand').setAttribute('transform', `rotate(${p * 6} 180 185)`);
+  const at = s => { const a = s * Math.PI / 30; return `${180 + 86 * Math.sin(a)} ${185 - 86 * Math.cos(a)}`; };
+  $('p-range').setAttribute('d', hi - lo < .01 ? '' : `M180 185L${at(lo)}A86 86 0 ${hi - lo > 30 ? 1 : 0} 1 ${at(hi)}Z`);
+  $('m-big').textContent = say(m); $('p-big').textContent = say(p);
+  const turns = Math.floor(Math.abs(m) / 60);
+  $('m-sub').textContent = turns ? `${turns} full ${turns > 1 ? 'turns' : 'turn'} and ${Math.round(Math.abs(m) - turns * 60)} seconds ${m < 0 ? 'behind' : 'ahead'}` : 'Less than one full turn';
+  $('p-sub').textContent = h === HOURS && +$('set').value === 0 ? 'It always ends here, because it was set for the year’s average pressure' : h ? `Range: ${say(lo)} to ${say(hi)}` : 'Both start exactly right';
+  const d = Math.floor(h / 24);
+  $('date').textContent = when(d); $('day').value = d; $('day').setAttribute('aria-valuetext', when(d));
+  $('read').textContent = `${when(d)}: mains clock ${say(m)}, pendulum ${say(p, 2)}.`;
+  if (scale) { $('mark').setAttribute('transform', `translate(${scale.x(h)} 0)`); dot('dot-m', m); dot('dot-p', p); }
+}
+function dot(id, v) { const y = scale.y(v), on = y >= scale.top && y <= scale.bottom; $(id).setAttribute('cy', y); $(id).style.display = on ? '' : 'none'; }
+
+const nice = r => { const p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 5, 10].map(k => k * p).find(k => k >= r); };
+function graph() {
+  const svg = $('line'), W = Math.max(280, svg.clientWidth), H = Math.min(460, Math.max(320, W * .45)), L = 74, R = 12, T = 14, B = 60;
+  let lo = -5, hi = 5;
+  if (!zoomed) { lo = 0; hi = 0; for (const e of [mains, ...pend]) for (const v of e) { if (v < lo) lo = v; if (v > hi) hi = v; } }
+  else for (const e of pend) for (const v of e) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const step = zoomed && hi - lo <= 10 ? 1 : nice(Math.max(hi - lo, 1) / 6);
+  { lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; }
+  const x = h => L + (W - L - R) * h / HOURS, y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  scale = { x, y, top: T, bottom: H - B, L, inner: W - L - R };
+  const line = f => { let s = ''; for (let h = 0; h <= HOURS; h += 3) s += `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(f(h)).toFixed(1)}`; return s; };
+  let back = ''; for (let h = HOURS; h >= 0; h -= 3) back += `L${x(h).toFixed(1)} ${y(span(h)[0]).toFixed(1)}`;
+  let s = `<clipPath id="clip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath>`;
+  for (let i = 0; i <= Math.round((hi - lo) / step); i++) { const v = lo + i * step; s += `<path d="M${L} ${y(v)}H${W - R}" stroke="${Math.abs(v) < 1e-9 ? '#000' : '#d9dad6'}"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${num(v, 0)}</text>`; }
+  MONTHS.forEach((m, i) => { const a = i ? ends[i - 1] : 0; s += `<path d="M${x(a * 24)} ${H - B}v6" stroke="#000"/>`; if (W > 640 || i % 3 === 0) s += `<text x="${x(a * 24) + 2}" y="${H - B + 22}">${m.slice(0, 3)}</text>`; });
+  s += `<text x="${L + (W - L - R) / 2}" y="${H - 8}" text-anchor="middle">Date in 2025</text><text transform="translate(16 ${T + (H - T - B) / 2}) rotate(-90)" text-anchor="middle">Error (seconds, minus is slow)</text>`;
+  s += `<g clip-path="url(#clip)"><path d="${line(h => span(h)[1])}${back}Z" fill="#ffc400" stroke="#ffc400" stroke-width="${zoomed ? 0 : 3}"/><path d="${line(h => mains[h])}" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="${line(h => pend[1][h])}" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="7 4"/></g>`;
+  s += `<g id="mark"><path d="M0 ${T}V${H - B}" stroke="#000"/><circle id="dot-m" r="5" stroke="#fff" stroke-width="2"/><circle id="dot-p" r="5" fill="#ffc400" stroke="#000" stroke-width="2"/></g>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+function bars() {
+  const svg = $('bars'), W = Math.max(280, svg.clientWidth), H = Math.min(400, Math.max(300, W * .4)), L = 60, R = 12, T = 26, B = 60, S = 10;
+  const moves = []; for (let h = 0; h < HOURS; h += 24) moves.push(mains[h + 24] - mains[h]);
+  // Bins are symmetrical, so exactly 10 seconds either way counts as "10 or less".
+  const bin = v => { v = Math.round(v * 1e6) / 1e6; return v < 0 ? -Math.max(1, Math.ceil(-v / S)) : Math.max(1, Math.ceil(v / S)); };
+  const max = Math.max(...moves.map(v => Math.abs(bin(v)))), count = Array(max * 2).fill(0);
+  moves.forEach(v => { const b = bin(v); count[b < 0 ? b + max : b + max - 1]++; });
+  const step = nice(Math.max(...count) / 4), top = Math.ceil(Math.max(...count) / step) * step;
+  const w = (W - L - R) / count.length, y = n => T + (H - T - B) * (1 - n / top);
+  let s = '';
+  for (let n = 0; n <= top; n += step) s += `<path d="M${L} ${y(n)}H${W - R}" stroke="${n ? '#d9dad6' : '#000'}"/><text x="${L - 8}" y="${y(n) + 5}" text-anchor="end">${n}</text>`;
+  const every = w < 34 ? 2 : 1;
+  count.forEach((n, i) => { const a = (i - max) * S, near = i === max || i === max - 1;
+    if (n) s += `<rect x="${L + i * w + 2}" y="${y(n)}" width="${w - 4}" height="${y(0) - y(n)}" fill="${near ? '#ffc400' : '#000'}" stroke="#000" stroke-width="${near ? 2 : 0}"><title>${n} ${n === 1 ? 'day' : 'days'} ${a < 0 ? `lost ${-a - S} to ${-a}` : `gained ${a} to ${a + S}`} seconds</title></rect><text x="${L + (i + .5) * w}" y="${y(n) - 7}" text-anchor="middle">${n}</text>`; });
+  for (let i = 0; i <= count.length; i++) if ((i - max) % every === 0) s += `<text x="${L + i * w}" y="${H - B + 22}" text-anchor="middle">${num((i - max) * S, 0)}</text>`;
+  s += `<text x="${L + (W - L - R) / 2}" y="${H - 8}" text-anchor="middle">Change in one day (seconds, minus is lost)</text><text transform="translate(16 ${T + (H - T - B) / 2}) rotate(-90)" text-anchor="middle">Number of days</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  const over = moves.filter(v => Math.abs(v) > S + 1e-6).length;
+  $('bars-read').textContent = `The mains clock moved by more than 10 seconds on ${over} of 365 days. The meter setting above changes this graph.`;
+}
+function texts() {
+  const set = +$('set').value, met = +$('met').value;
+  $('set-out').textContent = Math.abs(set) < .001 ? 'Set perfectly' : `${Math.abs(set).toFixed(2)} seconds a day ${set < 0 ? 'slow' : 'fast'}`;
+  $('met-out').textContent = Math.abs(met) < 1e-6 ? 'Meter exactly right' : `Reads ${Math.abs(met).toFixed(4)} Hz too ${met < 0 ? 'low' : 'high'}`;
+  $('set').setAttribute('aria-valuetext', $('set-out').textContent); $('met').setAttribute('aria-valuetext', $('met-out').textContent);
+  const m = mean(mains), p = pend.map(mean), lo = Math.min(...p), hi = Math.max(...p);
+  const who = hi < m ? 'The pendulum was nearer true time.' : lo > m ? 'The mains clock was nearer true time.' : 'Too close to call.';
+  $('verdict').textContent = `${who} Averaged over the year, the mains clock was ${m.toFixed(1)} seconds out and the pendulum ${lo.toFixed(1)} to ${hi.toFixed(1)}.`;
+  $('rows').innerHTML = MONTHS.map((n, i) => `<tr><th scope="row">${n}</th><td>${num(mains[ends[i] * 24], 1)}</td><td>${num(pend[1][ends[i] * 24], 2)}</td></tr>`).join('');
+}
+function all() { work(); graph(); bars(); texts(); hands(); }
+
+function stop() { cancelAnimationFrame(timer); timer = 0; $('play').textContent = 'Play'; }
+function play() {
+  if (timer) return stop();
+  if (hour >= HOURS) hour = 0;
+  $('play').textContent = 'Pause';
+  let last = performance.now();
+  const tick = now => { hour = Math.min(HOURS, hour + (now - last) / 25000 * HOURS); last = now; hands(); if (hour >= HOURS) stop(); else timer = requestAnimationFrame(tick); };
+  timer = requestAnimationFrame(tick);
+}
+const point = e => { if (e.type === 'pointermove' && e.pointerType !== 'mouse') return; stop(); const r = $('line').getBoundingClientRect(); hour = 24 * Math.round(365 * Math.min(1, Math.max(0, (e.clientX - r.left - scale.L) / scale.inner))); hands(); };
+
+fetch('clock-race-data.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
+  raw = d.mains; press = d.pressure; pbar = press.reduce((a, b) => a + b, 0) / press.length;
+  $('live').hidden = false; all();
+  $('play').addEventListener('click', play);
+  $('day').addEventListener('input', () => { stop(); hour = $('day').value * 24; hands(); });
+  for (const id of ['set', 'met']) $(id).addEventListener('input', all);
+  $('reset').addEventListener('click', () => { $('set').value = 0; $('met').value = 0; all(); });
+  $('zoom').addEventListener('click', () => { zoomed = !zoomed; $('zoom').setAttribute('aria-pressed', zoomed); $('zoom').textContent = zoomed ? 'Show both clocks in full' : 'Zoom in on the pendulum'; graph(); hands(); });
+  $('line').addEventListener('pointermove', point); $('line').addEventListener('pointerdown', point);
+  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; graph(); bars(); hands(); } });
+}).catch(() => { $('live').hidden = true; $('err').hidden = false; });
+</script>
+</body>
+</html>
